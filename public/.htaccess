@@ -2,9 +2,8 @@
     Options -MultiViews -Indexes
     RewriteEngine On
 
-    # CORRECCIÓN DEFINITIVA: Nota el espacio antes del!-f y!-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    
+
     RewriteRule ^(.*)$ index.php
 </IfModule>
