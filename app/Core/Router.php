@@ -4,16 +4,14 @@ declare(strict_types=1);
 namespace App\Core;
 
 class Router {
-    // CORRECCIÓN 1: El arreglo ahora está inicializado con
-    private array $routes =;
+    // CORRECCIÓN DEFINITIVA: Arreglo vacío con corchetes
+    private array $routes = [];
 
     public function get(string $path, array $callback): void {
-        // CORRECCIÓN 2: Guardamos la ruta específicamente bajo el método 'GET'
         $this->routes[$path] = $callback;
     }
 
     public function post(string $path, array $callback): void {
-        // CORRECCIÓN 2: Guardamos la ruta específicamente bajo el método 'POST'
         $this->routes[$path] = $callback;
     }
 
