@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    # Desactiva el listado de directorios por seguridad
+    Options -MultiViews -Indexes
+    
+    # Enciende el motor de reescritura de URLs
+    RewriteEngine On
+
+    # Condición 1: ¿Es un archivo físico real?
+    RewriteCond %{REQUEST_FILENAME}!-f
+    
+    # Condición 2: ¿Es un directorio físico real?
+    RewriteCond %{REQUEST_FILENAME}!-d
+    
+    # Regla final: Si no es ni archivo ni directorio, envía todo a index.php
+    RewriteRule ^(.*)$ index.php
+</IfModule>
