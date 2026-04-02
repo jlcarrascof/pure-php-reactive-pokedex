@@ -12,12 +12,12 @@ class Router {
 
     public function get(string $path, array $callback): void {
         // ATENCIÓN: Asegúrate de que haya corchetes alrededor de 'GET' y de $path
-        $this->routes[ $path ] = $callback;
+        $this->routes[ 'GET' ][ $path ] = $callback;
     }
 
     public function post(string $path, array $callback): void {
         // ATENCIÓN: Asegúrate de que haya corchetes alrededor de 'POST' y de $path
-        $this->routes[ $path ] = $callback;
+        $this->routes[ 'POST' ][ $path ] = $callback;
     }
 
     public function dispatch(string $uri, string $method): void {
