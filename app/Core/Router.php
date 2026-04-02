@@ -4,24 +4,30 @@ declare(strict_types=1);
 namespace App\Core;
 
 class Router {
-    // CORRECCIÓN DEFINITIVA: Arreglo vacío con corchetes
-    private array $routes = [];
+    private array $routes;
+
+    public function __construct() {
+        $this->routes = array();
+    }
 
     public function get(string $path, array $callback): void {
-        $this->routes[$path] = $callback;
+        // ATENCIÓN: Asegúrate de que haya corchetes alrededor de 'GET' y de $path
+        $this->routes[ $path ] = $callback;
     }
 
     public function post(string $path, array $callback): void {
-        $this->routes[$path] = $callback;
+        // ATENCIÓN: Asegúrate de que haya corchetes alrededor de 'POST' y de $path
+        $this->routes[ $path ] = $callback;
     }
 
     public function dispatch(string $uri, string $method): void {
         $uri = strtok($uri, '?');
         $uri = rtrim($uri, '/')?: '/';
 
-        if (isset($this->routes[$method][$uri])) {
-            $controllerClass = $this->routes[$method][$uri];
-            $action = $this->routes[$method][$uri][1];
+        // ATENCIÓN: Asegúrate de que haya corchetes alrededor de $method, $uri, el 0 y el 1
+        if (isset($this->routes[ $method ][ $uri ])) {
+            $controllerClass = $this->routes[ $method ][ $uri ][ 0 ];
+            $action = $this->routes[ $method ][ $uri ][ 1 ];
 
             $controller = new $controllerClass();
             $controller->$action();
