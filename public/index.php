@@ -10,7 +10,7 @@ $router = new Router();
 // Usamos array() en lugar de corchetes para registrar la ruta
 $router->get('/', array(PokemonController::class, 'index'));
 
-// ATENCIÓN: Asegúrate de poner corchetes rodeando REQUEST_URI y REQUEST_METHOD
+// Obtenemos la URI y el método HTTP de la solicitud
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'];
 

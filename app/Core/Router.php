@@ -24,7 +24,7 @@ class Router {
         $uri = strtok($uri, '?');
         $uri = rtrim($uri, '/')?: '/';
 
-        // ATENCIÓN: Asegúrate de que haya corchetes alrededor de $method, $uri, el 0 y el 1
+        // ATENCIÓN: Asegúrate de que haya corchetes alrededor de $method y de $uri
         if (isset($this->routes[ $method ][ $uri ])) {
             $controllerClass = $this->routes[ $method ][ $uri ][ 0 ];
             $action = $this->routes[ $method ][ $uri ][ 1 ];
